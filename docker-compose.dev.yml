@@ -1,0 +1,25 @@
+services:
+  webhook-forwarding-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: webhook-forwarding-dev
+    restart: unless-stopped
+    ports:
+      - "7007:7007"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - PORT=7007
+    volumes:
+      - ./src:/app/src
+      - ./tsconfig.json:/app/tsconfig.json
+      - /app/node_modules
+      - ./.env:/app/.env:ro
+    networks:
+      - webhook-network-dev
+
+networks:
+  webhook-network-dev:
+    driver: bridge
