@@ -27,6 +27,16 @@ class MetaWebhookController {
       res.status(500).json({ error: (error as Error).message });
     }
   }
+
+  async verifyWhatsAppWebHook(req: Request, res: Response) {
+    const token = req.query['hub.verify_token'];
+
+    if (token === process.env.WA_HUB_VERIFY_TOKEN) {
+      return res.status(200).send(req.query['hub.challenge']);
+    }
+
+    return res.status(403).send('Error, wrong token');
+  }
 }
 
 export default MetaWebhookController;
